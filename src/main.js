@@ -13,8 +13,6 @@ import "./utils/storage.js";
 
 // Initialize the application when DOM is ready
 document.addEventListener("DOMContentLoaded", () => {
-  console.log("Speed Dial Extension initialized");
-
   // Check if the speed dial component is present
   const speedDial = document.querySelector("speed-dial-component");
   if (!speedDial) {

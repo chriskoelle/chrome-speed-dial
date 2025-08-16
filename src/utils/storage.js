@@ -22,7 +22,6 @@ class StorageManager {
       await chrome.storage.local.set({ [key]: data });
       this.cache.set(key, data);
       this.notifyListeners(key, data);
-      console.log(`Data saved to storage: ${key}`);
     } catch (error) {
       console.error("Error saving to storage:", error);
       throw error;
@@ -69,7 +68,6 @@ class StorageManager {
       await chrome.storage.local.remove([key]);
       this.cache.delete(key);
       this.notifyListeners(key, null);
-      console.log(`Data removed from storage: ${key}`);
     } catch (error) {
       console.error("Error removing from storage:", error);
       throw error;
@@ -90,7 +88,6 @@ class StorageManager {
       await chrome.storage.local.clear();
       this.cache.clear();
       this.notifyListeners("*", null);
-      console.log("Storage cleared");
     } catch (error) {
       console.error("Error clearing storage:", error);
       throw error;
@@ -135,9 +132,6 @@ class StorageManager {
         this.cache.set(key, value);
       }
       this.notifyListeners("*", data);
-      console.log(
-        `Multiple keys saved to storage: ${Object.keys(data).join(", ")}`
-      );
     } catch (error) {
       console.error("Error saving multiple keys to storage:", error);
       throw error;
@@ -254,7 +248,7 @@ class StorageManager {
 
     try {
       await this.setMultiple(backupData.data);
-      console.log("Data imported successfully");
+
       return true;
     } catch (error) {
       console.error("Error importing data:", error);

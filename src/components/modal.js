@@ -304,9 +304,6 @@ class Modal extends HTMLElement {
     if (saveBtn) {
       // Don't add click listener to save button since it's inside the form
       // The form submit event will handle the save action
-      console.log(
-        "Save button found, but not adding click listener (form submit will handle it)"
-      );
     }
 
     if (form) {
@@ -342,45 +339,30 @@ class Modal extends HTMLElement {
   }
 
   removeEventListeners() {
-    console.log("=== Removing event listeners ===");
-
     const overlay = this.shadowRoot.querySelector(".modal-overlay");
     const closeBtn = this.shadowRoot.querySelector(".close-btn");
     const cancelBtn = this.shadowRoot.querySelector(".btn-secondary");
     const saveBtn = this.shadowRoot.querySelector(".btn-primary");
     const form = this.shadowRoot.querySelector("form");
 
-    console.log("Found elements:", {
-      overlay: !!overlay,
-      closeBtn: !!closeBtn,
-      cancelBtn: !!cancelBtn,
-      saveBtn: !!saveBtn,
-      form: !!form,
-    });
-
     if (overlay && this._overlayListener) {
       overlay.removeEventListener("click", this._overlayListener);
-      console.log("Removed overlay listener");
     }
 
     if (closeBtn && this._closeBtnListener) {
       closeBtn.removeEventListener("click", this._closeBtnListener);
-      console.log("Removed close button listener");
     }
 
     if (cancelBtn && this._cancelBtnListener) {
       cancelBtn.removeEventListener("click", this._cancelBtnListener);
-      console.log("Removed cancel button listener");
     }
 
     if (form && this._formSubmitListener) {
       form.removeEventListener("submit", this._formSubmitListener);
-      console.log("Removed form submit listener");
     }
 
     if (this._escapeKeyListener) {
       document.removeEventListener("keydown", this._escapeKeyListener);
-      console.log("Removed escape key listener");
     }
   }
 

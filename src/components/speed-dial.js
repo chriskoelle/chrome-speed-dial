@@ -24,6 +24,8 @@ const css = `
     overflow-x: hidden;
     overflow-y: auto;
     outline: none;
+    display: grid;
+    place-items: center;
   }
 
   .groups-container {
@@ -283,7 +285,6 @@ class SpeedDial extends HTMLElement {
 
   async recoverWithDefaultData() {
     try {
-      console.log("Attempting to recover with default data...");
       this.groups = this.createDefaultData();
       await this.saveData();
       this.error = null;
@@ -392,19 +393,11 @@ class SpeedDial extends HTMLElement {
           const targetGroup = this.groups.find(
             (g) => g.id === options.moveCardsTo
           );
-          console.log("Found target group:", targetGroup);
-          console.log("Cards to move:", deletedGroup.cards.length);
-
           if (targetGroup && deletedGroup.cards.length > 0) {
-            console.log("Moving cards to target group...");
             // Move all cards to target group
             deletedGroup.cards.forEach((card) => {
-              console.log("Moving card:", card.title);
               targetGroup.addCard(card);
             });
-            console.log("Cards moved successfully");
-          } else {
-            console.log("No target group found or no cards to move");
           }
         }
         // If no move option specified, cards are deleted with the group
@@ -595,11 +588,8 @@ class SpeedDial extends HTMLElement {
   createModal() {
     // Create modal element if it doesn't exist
     if (!this.modal) {
-      console.log("Creating new modal instance");
       this.modal = document.createElement("modal-component");
       document.body.appendChild(this.modal);
-    } else {
-      console.log("Modal already exists, reusing existing instance");
     }
   }
 
@@ -678,8 +668,6 @@ class SpeedDial extends HTMLElement {
 
       // Hide modal
       this.modal.hide();
-
-      console.log("Card added successfully:", newCard);
     } catch (error) {
       console.error("Error adding card:", error);
       // Show error in modal
@@ -708,8 +696,6 @@ class SpeedDial extends HTMLElement {
 
       // Hide modal
       this.modal.hide();
-
-      console.log("Group added successfully:", newGroup);
     } catch (error) {
       console.error("Error adding group:", error);
       // Show error in modal
@@ -736,8 +722,6 @@ class SpeedDial extends HTMLElement {
 
       // Hide modal
       this.modal.hide();
-
-      console.log("Card updated successfully");
     } catch (error) {
       console.error("Error updating card:", error);
       // Show error in modal
@@ -767,7 +751,6 @@ class SpeedDial extends HTMLElement {
 
       // Update the group title
       this.updateGroup(groupId, { title: newTitle });
-      console.log(`Group title updated to: "${newTitle}"`);
     } catch (error) {
       console.error("Error updating group title:", error);
     }
@@ -792,7 +775,7 @@ class SpeedDial extends HTMLElement {
     // If group has no cards, delete directly without confirmation
     if (group.cards.length === 0) {
       this.deleteGroup(groupId);
-      console.log(`Group "${group.title}" deleted (no cards)`);
+
       return;
     }
 
@@ -852,7 +835,7 @@ class SpeedDial extends HTMLElement {
       {
         onSave: () => {
           this.deleteCard(groupId, cardId);
-          console.log("Card deleted successfully:", cardTitle);
+
           this.handleModalCancel();
         },
         onCancel: () => this.handleModalCancel(),
@@ -861,10 +844,6 @@ class SpeedDial extends HTMLElement {
   }
 
   handleDeleteGroupSave(groupId, data) {
-    console.log("=== handleDeleteGroupSave ===");
-    console.log("groupId:", groupId);
-    console.log("data:", data);
-
     const group = this.getGroup(groupId);
 
     if (!group) {
@@ -875,23 +854,12 @@ class SpeedDial extends HTMLElement {
     const groupTitle = group.title; // Store the title before deletion
     const cardCount = group.cards.length; // Store card count before deletion
 
-    console.log("Group to delete:", groupTitle);
-    console.log("Card count:", cardCount);
-    console.log("cardAction:", data.cardAction);
-    console.log("targetGroup:", data.targetGroup);
-
     if (data.cardAction === "move" && data.targetGroup) {
-      console.log("Moving cards to target group:", data.targetGroup);
       // Move cards to target group
       this.deleteGroup(groupId, { moveCardsTo: data.targetGroup });
-      console.log(
-        `Group "${groupTitle}" deleted, ${cardCount} cards moved to target group`
-      );
     } else {
-      console.log("Deleting group and all cards");
       // Delete group and all cards
       this.deleteGroup(groupId);
-      console.log(`Group "${groupTitle}" and all ${cardCount} cards deleted`);
     }
   }
 
@@ -1107,7 +1075,6 @@ class SpeedDial extends HTMLElement {
   }
 
   initialize() {
-    console.log("Speed Dial component initialized");
     // Component is already initialized in connectedCallback
   }
 }
