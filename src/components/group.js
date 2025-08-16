@@ -15,6 +15,10 @@ const css = `
     max-width: 100%;
     outline: none;
     user-select: none;
+    background: white;
+    border-radius: 0.5rem;
+    padding: 1.5rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
   }
 
   .group.dragging {
@@ -32,8 +36,7 @@ const css = `
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 0.5rem;
-    padding: 0.5rem 0;
+    margin-bottom: 1rem;
     gap: 1rem;
     position: relative;
     outline: none;
