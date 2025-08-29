@@ -4,118 +4,7 @@
 import { storageManager, STORAGE_KEYS } from "../utils/storage.js";
 import { Card } from "../models/card.js";
 import { Group } from "../models/group.js";
-
-const css = `
-  :host {
-    display: block;
-    width: 100%;
-    height: 100%;
-    box-sizing: border-box;
-    outline: none;
-  }
-
-  .speed-dial {
-    width: 100%;
-    height: calc(100vh - 4rem);
-    padding: 2rem;
-    box-sizing: border-box;
-    max-width: 100%;
-    overflow-x: hidden;
-    overflow-y: auto;
-    outline: none;
-    display: grid;
-    place-items: center;
-    background-color: var(--bg-primary);
-    color: var(--text-primary);
-    transition: background-color var(--transition-normal), color var(--transition-normal);
-  }
-
-  .speed-dial-header {
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
-    padding: 0 0 1rem 0;
-    margin-bottom: 1rem;
-    width: 100%;
-    max-width: 104rem;
-    margin-left: auto;
-    margin-right: auto;
-  }
-
-  .groups-container {
-    display: flex;
-    flex-direction: column;
-    gap: 2rem;
-    width: 100%;
-    max-width: 104rem;
-    margin: auto;
-    outline: none;
-  }
-
-  .empty-state {
-    text-align: center;
-    padding: 4rem 2rem;
-    color: var(--text-secondary);
-    font-size: 1.2rem;
-    max-width: 100%;
-  }
-
-  .empty-state h2 {
-    margin-bottom: 1rem;
-    color: var(--text-primary);
-    font-size: 1.5rem;
-  }
-
-  .empty-state p {
-    margin-bottom: 2rem;
-    color: var(--text-secondary);
-    font-size: 1rem;
-  }
-
-  .add-group-btn {
-    background: none;
-    border: 0;
-    color: var(--primary);
-    padding: 0.75rem 1rem;
-    border-radius: 0.5rem;
-    font-size: 0.875rem;
-    cursor: pointer;
-    font-weight: 500;
-    height: 3rem;
-    display: grid;
-    place-items: center;
-    align-self: center;
-    transition: color var(--transition-normal);
-  }
-
-  .add-group-btn:hover {
-    text-decoration: underline;
-    color: var(--primary-hover);
-  }
-
-  .add-group-btn:focus {
-    outline: 2px solid var(--border-focus);
-    outline-offset: 2px;
-  }
-
-  .loading {
-    text-align: center;
-    padding: 2rem;
-    color: var(--text-secondary);
-    font-size: 1rem;
-  }
-
-  .error {
-    text-align: center;
-    padding: 1.5rem;
-    color: var(--error);
-    background: var(--bg-secondary);
-    border: 1px solid var(--border-primary);
-    border-radius: 0.5rem;
-    margin: 1rem 0;
-    font-size: 0.875rem;
-  }
-`;
+import styles from "../styles/speed-dial.css" with { type: "css" };
 
 class SpeedDial extends HTMLElement {
   constructor() {
@@ -128,6 +17,7 @@ class SpeedDial extends HTMLElement {
   }
 
   connectedCallback() {
+    this.shadowRoot.adoptedStyleSheets = [styles];
     this.render();
     this.loadData();
     this.createModal();
@@ -1026,7 +916,6 @@ class SpeedDial extends HTMLElement {
   render() {
     if (this.isLoading) {
       this.shadowRoot.innerHTML = `
-        <style>${css}</style>
         <div class="speed-dial">
           <div class="speed-dial-header">
             <theme-toggle></theme-toggle>
@@ -1039,7 +928,6 @@ class SpeedDial extends HTMLElement {
 
     if (this.error) {
       this.shadowRoot.innerHTML = `
-        <style>${css}</style>
         <div class="speed-dial">
           <div class="speed-dial-header">
             <theme-toggle></theme-toggle>
@@ -1074,8 +962,6 @@ class SpeedDial extends HTMLElement {
         `;
 
     this.shadowRoot.innerHTML = `
-      <style>${css}</style>
-
       <div class="speed-dial">
         <div class="speed-dial-header">
           <theme-toggle></theme-toggle>
@@ -1094,10 +980,6 @@ class SpeedDial extends HTMLElement {
         </div>
       </div>
     `;
-  }
-
-  initialize() {
-    // Component is already initialized in connectedCallback
   }
 }
 

@@ -1,120 +1,7 @@
 // Theme Toggle Component
 // Provides a user-friendly toggle button for switching between light and dark themes
 
-const css = `
-  :host {
-    display: inline-block;
-  }
-
-  .theme-toggle {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0.5rem;
-    border: 1px solid var(--border-primary);
-    border-radius: 0.5rem;
-    background: var(--surface-secondary);
-    cursor: pointer;
-    transition: all var(--transition-normal);
-    color: var(--text-secondary);
-    user-select: none;
-    min-width: 2.5rem;
-    height: 2.5rem;
-  }
-
-  .theme-toggle:hover {
-    background: var(--surface-tertiary);
-    border-color: var(--border-hover);
-    color: var(--text-primary);
-    transform: translateY(-1px);
-    box-shadow: var(--shadow-md);
-  }
-
-  .theme-toggle:active {
-    transform: translateY(0);
-    box-shadow: var(--shadow-sm);
-  }
-
-  .theme-toggle:focus {
-    outline: 2px solid var(--border-focus);
-    outline-offset: 2px;
-  }
-
-  .theme-toggle:focus:not(:focus-visible) {
-    outline: none;
-  }
-
-
-
-  .toggle-icon {
-    width: 1.25rem;
-    height: 1.25rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: transform var(--transition-normal);
-  }
-
-  .toggle-icon svg {
-    width: 1rem;
-    height: 1rem;
-    fill: currentColor;
-  }
-
-  .light-icon svg {
-    width: 1.25rem;
-    height: 1.25rem;
-  }
-
-  .toggle-text {
-    font-weight: 500;
-  }
-
-  /* Light theme icon */
-  .light-icon {
-    display: none;
-  }
-
-  /* Dark theme icon */
-  .dark-icon {
-    display: block;
-  }
-
-  /* Icon visibility controlled by JavaScript */
-  .light-icon {
-    display: none;
-  }
-
-  .dark-icon {
-    display: block;
-  }
-
-  .light-icon.show {
-    display: block;
-  }
-
-  .dark-icon.hide {
-    display: none;
-  }
-
-    @media (max-width: 768px) {
-    .theme-toggle {
-      padding: 0.375rem;
-      min-width: 2rem;
-      height: 2rem;
-    }
-
-    .theme-toggle .toggle-icon {
-      width: 1rem;
-      height: 1rem;
-    }
-
-    .theme-toggle .toggle-icon svg {
-      width: 0.875rem;
-      height: 0.875rem;
-    }
-  }
-`;
+import styles from "../styles/theme-toggle.css" with { type: "css" };
 
 class ThemeToggle extends HTMLElement {
   constructor() {
@@ -123,6 +10,7 @@ class ThemeToggle extends HTMLElement {
   }
 
   connectedCallback() {
+    this.shadowRoot.adoptedStyleSheets = [styles];
     this.render();
   }
 
@@ -205,13 +93,8 @@ class ThemeToggle extends HTMLElement {
 
     // Update icon visibility
     if (lightIcon && darkIcon) {
-      if (isDark) {
-        lightIcon.classList.add("show");
-        darkIcon.classList.add("hide");
-      } else {
-        lightIcon.classList.remove("show");
-        darkIcon.classList.remove("hide");
-      }
+      lightIcon.classList.toggle("show", isDark);
+      darkIcon.classList.toggle("show", !isDark);
     }
   }
 
@@ -219,7 +102,6 @@ class ThemeToggle extends HTMLElement {
     // Only render once - the CSS handles the icon switching based on data-theme
     if (!this.shadowRoot.innerHTML) {
       this.shadowRoot.innerHTML = `
-      <style>${css}</style>
       <button class="theme-toggle"
               type="button"
               aria-pressed="false"

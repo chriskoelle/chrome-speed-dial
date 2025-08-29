@@ -1,46 +1,6 @@
 // Favicon Component
 // Handles favicon display using Chrome's built-in favicon API
-
-const css = `
-  :host {
-    display: inline-block;
-  }
-
-  .favicon-container {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 3rem;
-    height: 3rem;
-    border-radius: var(--card-border-radius, 0.5rem);
-    background: var(--surface-secondary);
-    border: 1px solid var(--border-primary);
-    overflow: hidden;
-    flex-shrink: 0;
-    transition: background-color var(--transition-normal), border-color var(--transition-normal);
-  }
-
-  .favicon-img {
-    width: 2rem;
-    height: 2rem;
-    object-fit: contain;
-    object-position: center;
-  }
-
-  .loading {
-    width: 1.5rem;
-    height: 1.5rem;
-    border: 2px solid var(--border-secondary);
-    border-top: 2px solid var(--primary);
-    border-radius: 50%;
-    animation: spin 1s linear infinite;
-  }
-
-  @keyframes spin {
-    0% { transform: rotate(0deg); }
-    100% { transform: rotate(360deg); }
-  }
-`;
+import styles from "../styles/favicon.css" with { type: "css" };
 
 class FaviconComponent extends HTMLElement {
   constructor() {
@@ -74,6 +34,7 @@ class FaviconComponent extends HTMLElement {
   connectedCallback() {
     this.url = this.getAttribute("url") || "";
     this.fallbackText = this.getAttribute("fallback-text") || "";
+    this.shadowRoot.adoptedStyleSheets = [styles];
     this.loadFavicon();
   }
 
@@ -113,7 +74,6 @@ class FaviconComponent extends HTMLElement {
   render() {
     if (this.isLoading) {
       this.shadowRoot.innerHTML = `
-        <style>${css}</style>
         <div class="favicon-container">
           <div class="loading"></div>
         </div>
@@ -123,7 +83,6 @@ class FaviconComponent extends HTMLElement {
 
     // Always show favicon image (Chrome API always returns something)
     this.shadowRoot.innerHTML = `
-      <style>${css}</style>
       <div class="favicon-container">
         <img src="${this.faviconUrl}" alt="Favicon" class="favicon-img">
       </div>

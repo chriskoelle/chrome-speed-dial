@@ -1,174 +1,6 @@
 // Group Component
 // This component represents a group of cards with a title
-
-const css = `
-  :host {
-    display: block;
-    width: 100%;
-    box-sizing: border-box;
-    outline: none;
-  }
-
-  :host * {
-    box-sizing: border-box;
-  }
-
-  .group {
-    margin-bottom: 2rem;
-    width: 100%;
-    max-width: 100%;
-    outline: none;
-    user-select: none;
-    background: var(--surface-elevated);
-    border-radius: 0.5rem;
-    padding: 1.5rem;
-    box-shadow: var(--shadow-sm);
-    transition: background-color var(--transition-normal), box-shadow var(--transition-normal);
-  }
-
-  .group.dragging {
-    opacity: 0.5;
-    transform: rotate(2deg);
-  }
-
-  .group.drag-over {
-    border: 2px dashed var(--border-hover);
-    border-radius: 0.5rem;
-    background: var(--primary-light);
-  }
-
-  .group-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 1rem;
-    gap: 1rem;
-    position: relative;
-    outline: none;
-  }
-
-  .group-title {
-    font-size: 1.5rem;
-    font-weight: 600;
-    color: var(--text-primary);
-    margin: 0;
-    flex: 1;
-    min-width: 0;
-  }
-
-  .group-title-input {
-    font-size: 1.5rem;
-    font-weight: 600;
-    color: var(--text-primary);
-    background: transparent;
-    border: 1px solid transparent;
-    border-radius: 0.25rem;
-    padding: 0.25rem 0.5rem;
-    margin: 0;
-    width: 100%;
-    box-sizing: border-box;
-  }
-
-  .group-title-input:focus {
-    outline: none;
-    border-color: var(--border-focus);
-    background: var(--surface-secondary);
-  }
-
-    .group-actions {
-    display: flex;
-    gap: 0.5rem;
-    align-items: center;
-  }
-
-    .action-btn {
-    background: transparent;
-    border: none;
-    padding: 0.5rem;
-    border-radius: 0.25rem;
-    cursor: pointer;
-    transition: all var(--transition-normal);
-    color: var(--text-secondary);
-    font-size: 0.875rem;
-  }
-
-  .action-btn:hover {
-    background: var(--surface-secondary);
-    color: var(--text-primary);
-  }
-
-  .action-btn:focus {
-    outline: 2px solid var(--border-focus);
-    outline-offset: 2px;
-  }
-
-  .add-card-btn {
-    background: var(--surface-secondary);
-    color: var(--primary);
-    border: 1px solid var(--primary);
-    padding: 0.5rem 1rem;
-    border-radius: 0.5rem;
-    font-size: 0.875rem;
-    cursor: pointer;
-    transition: all var(--transition-normal);
-    font-weight: 500;
-    width: 100%;
-    height: 8rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-style: dashed;
-  }
-
-  .add-card-btn:hover {
-    background: var(--primary-light);
-    border-color: var(--primary-hover);
-    color: var(--primary-hover);
-  }
-
-  .add-card-btn:focus {
-    outline: 2px solid var(--border-focus);
-    outline-offset: 2px;
-  }
-
-  .cards-grid {
-    display: grid;
-    gap: 1rem;
-    grid-template-columns: repeat(auto-fit, minmax(var(--card-width, 20rem), 1fr));
-    width: 100%;
-    max-width: 100%;
-    outline: none;
-    box-sizing: border-box;
-  }
-
-  .empty-cards {
-    text-align: center;
-    padding: 2rem;
-    color: var(--text-secondary);
-    font-size: 0.875rem;
-    background: var(--surface-secondary);
-    border-radius: 0.5rem;
-    border: 1px dashed var(--border-primary);
-  }
-
-    .delete-group-btn {
-    color: var(--text-secondary);
-  }
-
-  .delete-group-btn:hover {
-    background: var(--error);
-    color: var(--text-inverse);
-  }
-
-  .edit-title-btn {
-    color: var(--text-secondary);
-  }
-
-  .edit-title-btn:hover {
-    background: var(--primary-light);
-    color: var(--primary);
-  }
-`;
+import styles from "../styles/group.css" with { type: "css" };
 
 class Group extends HTMLElement {
   constructor() {
@@ -184,6 +16,7 @@ class Group extends HTMLElement {
     this.groupId = this.getAttribute("group-id") || "";
     this.groupTitle = this.getAttribute("group-title") || "Untitled Group";
     this.groupCards = JSON.parse(this.getAttribute("group-cards") || "[]");
+    this.shadowRoot.adoptedStyleSheets = [styles];
     this.render();
     this.attachEventListeners();
   }
@@ -419,8 +252,6 @@ class Group extends HTMLElement {
       `;
 
     this.shadowRoot.innerHTML = `
-      <style>${css}</style>
-
       <div class="group">
         <div class="group-header">
           ${titleHtml}
