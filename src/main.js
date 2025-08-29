@@ -7,12 +7,21 @@ import "./components/group.js";
 import "./components/card.js";
 import "./components/modal.js";
 import "./components/favicon.js";
+import "./components/theme-toggle.js";
 
 // Import utility modules
 import "./utils/storage.js";
+import ThemeManager from "./utils/theme-manager.js";
 
 // Initialize the application when DOM is ready
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async () => {
+  // Initialize theme manager
+  const themeManager = new ThemeManager();
+  await themeManager.initialize();
+
+  // Make theme manager available globally
+  window.themeManager = themeManager;
+
   // Check if the speed dial component is present
   const speedDial = document.querySelector("speed-dial-component");
   if (!speedDial) {

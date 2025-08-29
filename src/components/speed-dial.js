@@ -4,7 +4,6 @@
 import { storageManager, STORAGE_KEYS } from "../utils/storage.js";
 import { Card } from "../models/card.js";
 import { Group } from "../models/group.js";
-import { SpeedDialData } from "../models/speed-dial-data.js";
 
 const css = `
   :host {
@@ -26,6 +25,21 @@ const css = `
     outline: none;
     display: grid;
     place-items: center;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    transition: background-color var(--transition-normal), color var(--transition-normal);
+  }
+
+  .speed-dial-header {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 0 0 1rem 0;
+    margin-bottom: 1rem;
+    width: 100%;
+    max-width: 104rem;
+    margin-left: auto;
+    margin-right: auto;
   }
 
   .groups-container {
@@ -41,27 +55,27 @@ const css = `
   .empty-state {
     text-align: center;
     padding: 4rem 2rem;
-    color: #666;
+    color: var(--text-secondary);
     font-size: 1.2rem;
     max-width: 100%;
   }
 
   .empty-state h2 {
     margin-bottom: 1rem;
-    color: #202124;
+    color: var(--text-primary);
     font-size: 1.5rem;
   }
 
   .empty-state p {
     margin-bottom: 2rem;
-    color: #5f6368;
+    color: var(--text-secondary);
     font-size: 1rem;
   }
 
   .add-group-btn {
     background: none;
     border: 0;
-    color: #4285f4;
+    color: var(--primary);
     padding: 0.75rem 1rem;
     border-radius: 0.5rem;
     font-size: 0.875rem;
@@ -71,29 +85,32 @@ const css = `
     display: grid;
     place-items: center;
     align-self: center;
+    transition: color var(--transition-normal);
   }
 
   .add-group-btn:hover {
     text-decoration: underline;
+    color: var(--primary-hover);
   }
 
   .add-group-btn:focus {
-    outline: 2px solid #4285f4;
+    outline: 2px solid var(--border-focus);
     outline-offset: 2px;
   }
 
   .loading {
     text-align: center;
     padding: 2rem;
-    color: #666;
+    color: var(--text-secondary);
     font-size: 1rem;
   }
 
   .error {
     text-align: center;
     padding: 1.5rem;
-    color: #ea4335;
-    background: #fce8e6;
+    color: var(--error);
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-primary);
     border-radius: 0.5rem;
     margin: 1rem 0;
     font-size: 0.875rem;
@@ -386,10 +403,6 @@ class SpeedDial extends HTMLElement {
 
         // Handle cards in the deleted group
         if (options.moveCardsTo && options.moveCardsTo !== groupId) {
-          console.log(
-            "Attempting to move cards to group:",
-            options.moveCardsTo
-          );
           const targetGroup = this.groups.find(
             (g) => g.id === options.moveCardsTo
           );
@@ -1015,6 +1028,9 @@ class SpeedDial extends HTMLElement {
       this.shadowRoot.innerHTML = `
         <style>${css}</style>
         <div class="speed-dial">
+          <div class="speed-dial-header">
+            <theme-toggle></theme-toggle>
+          </div>
           <div class="loading">Loading your speed dial...</div>
         </div>
       `;
@@ -1025,6 +1041,9 @@ class SpeedDial extends HTMLElement {
       this.shadowRoot.innerHTML = `
         <style>${css}</style>
         <div class="speed-dial">
+          <div class="speed-dial-header">
+            <theme-toggle></theme-toggle>
+          </div>
           <div class="error">${this.error}</div>
         </div>
       `;
@@ -1058,6 +1077,9 @@ class SpeedDial extends HTMLElement {
       <style>${css}</style>
 
       <div class="speed-dial">
+        <div class="speed-dial-header">
+          <theme-toggle></theme-toggle>
+        </div>
         <div class="groups-container">
           ${groupsHtml}
           ${

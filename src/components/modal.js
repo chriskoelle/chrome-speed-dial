@@ -19,7 +19,7 @@ const css = `
     left: 0;
     width: 100%;
     height: 100%;
-    background-color: rgba(0, 0, 0, 0.5);
+    background-color: var(--bg-overlay);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -28,14 +28,15 @@ const css = `
   }
 
   .modal-content {
-    background: white;
+    background: var(--surface-elevated);
     border-radius: 0.5rem;
     padding: 1.5rem;
     max-width: 28rem;
     width: 100%;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    box-shadow: var(--shadow-xl);
     position: relative;
     outline: none;
+    transition: background-color var(--transition-normal);
   }
 
   .modal-header {
@@ -46,7 +47,7 @@ const css = `
     font-size: 1.25rem;
     font-weight: 600;
     margin: 0;
-    color: #202124;
+    color: var(--text-primary);
   }
 
   .modal-body {
@@ -61,32 +62,34 @@ const css = `
     display: block;
     font-size: 0.875rem;
     font-weight: 500;
-    color: #202124;
+    color: var(--text-primary);
     margin-bottom: 0.5rem;
   }
 
   .form-input {
     width: 100%;
     padding: 0.75rem;
-    border: 1px solid #dadce0;
+    border: 1px solid var(--border-primary);
     border-radius: 0.25rem;
     font-size: 0.875rem;
     box-sizing: border-box;
-    transition: border-color 0.2s ease;
+    transition: border-color var(--transition-normal);
+    background: var(--surface-primary);
+    color: var(--text-primary);
   }
 
   .form-input:focus {
     outline: none;
-    border-color: #4285f4;
+    border-color: var(--border-focus);
   }
 
   .form-input.error {
-    border-color: #ea4335;
+    border-color: var(--error);
   }
 
   .error-message {
     font-size: 0.75rem;
-    color: #ea4335;
+    color: var(--error);
     margin-top: 0.25rem;
   }
 
@@ -103,49 +106,49 @@ const css = `
     font-size: 0.875rem;
     font-weight: 500;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: all var(--transition-normal);
   }
 
   .btn-secondary {
     background: transparent;
-    color: #5f6368;
-    border: 1px solid #dadce0;
+    color: var(--text-secondary);
+    border: 1px solid var(--border-primary);
   }
 
   .btn-secondary:hover {
-    background: #f8f9fa;
-    border-color: #5f6368;
+    background: var(--surface-secondary);
+    border-color: var(--text-secondary);
   }
 
   .btn-primary {
-    background: #4285f4;
-    color: white;
+    background: var(--primary);
+    color: var(--text-inverse);
   }
 
   .btn-primary:hover {
-    background: #3367d6;
+    background: var(--primary-hover);
   }
 
   .btn-primary:disabled {
-    background: #dadce0;
-    color: #5f6368;
+    background: var(--border-primary);
+    color: var(--text-disabled);
     cursor: not-allowed;
   }
 
   .btn:focus {
-    outline: 2px solid #4285f4;
+    outline: 2px solid var(--border-focus);
     outline-offset: 2px;
   }
 
   .delete-message {
-    color: #202124;
+    color: var(--text-primary);
     font-weight: 500;
     margin-bottom: 1rem;
     font-size: 1rem;
   }
 
   .card-action-prompt {
-    color: #5f6368;
+    color: var(--text-secondary);
     margin-bottom: 1rem;
     font-size: 0.875rem;
   }
@@ -164,13 +167,13 @@ const css = `
     cursor: pointer;
     padding: 0.75rem;
     border-radius: 0.5rem;
-    transition: all 0.2s ease;
-    border: 1px solid #e8eaed;
+    transition: all var(--transition-normal);
+    border: 1px solid var(--border-secondary);
   }
 
   .radio-option:hover {
-    background-color: #f8f9fa;
-    border-color: #dadce0;
+    background-color: var(--surface-secondary);
+    border-color: var(--border-primary);
   }
 
   .radio-option input[type="radio"] {
@@ -181,23 +184,23 @@ const css = `
 
   .radio-option span {
     font-size: 0.875rem;
-    color: #202124;
+    color: var(--text-primary);
   }
 
   .move-options {
     padding: 0.75rem;
     border-radius: 0.5rem;
-    border: 1px solid #e8eaed;
+    border: 1px solid var(--border-secondary);
   }
 
   .error-message {
-    color: #5f6368;
+    color: var(--text-secondary);
     font-size: 0.875rem;
     line-height: 1.4;
   }
 
   .warning-text {
-    color: #ea4335;
+    color: var(--error);
     font-size: 0.75rem;
     font-style: italic;
     margin-top: 0.5rem;
@@ -212,17 +215,17 @@ const css = `
     padding: 0.5rem;
     border-radius: 0.25rem;
     cursor: pointer;
-    color: #5f6368;
-    transition: all 0.2s ease;
+    color: var(--text-secondary);
+    transition: all var(--transition-normal);
   }
 
   .close-btn:hover {
-    background: #f1f3f4;
-    color: #202124;
+    background: var(--surface-secondary);
+    color: var(--text-primary);
   }
 
   .close-btn:focus {
-    outline: 2px solid #4285f4;
+    outline: 2px solid var(--border-focus);
     outline-offset: 2px;
   }
 
