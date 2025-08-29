@@ -28,9 +28,6 @@ document.addEventListener("DOMContentLoaded", async () => {
     console.error("Speed dial component not found");
     return;
   }
-
-  // Initialize the speed dial component
-  speedDial.initialize();
 });
 
 // Handle any unhandled errors

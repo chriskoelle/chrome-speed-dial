@@ -1,0 +1,38 @@
+:host {
+  display: inline-block;
+}
+
+.favicon-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: var(--card-border-radius, 0.5rem);
+  background: var(--surface-secondary);
+  border: 1px solid var(--border-primary);
+  overflow: hidden;
+  flex-shrink: 0;
+  transition: background-color var(--transition-normal), border-color var(--transition-normal);
+}
+
+.favicon-img {
+  width: 2rem;
+  height: 2rem;
+  object-fit: contain;
+  object-position: center;
+}
+
+.loading {
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 2px solid var(--border-secondary);
+  border-top: 2px solid var(--primary);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
