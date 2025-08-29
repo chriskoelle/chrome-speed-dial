@@ -13,11 +13,11 @@ const css = `
     width: 100%;
     height: var(--card-height, 8rem);
     border-radius: var(--card-border-radius, 0.5rem);
-    border: 1px solid var(--border, #e0e0e0);
-    background: var(--background, white);
+    border: 1px solid var(--border-primary);
+    background: var(--surface-primary);
     padding: var(--card-padding, 1.25rem);
     cursor: pointer;
-    transition: var(--transition-normal, all 0.2s ease);
+    transition: all var(--transition-normal);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -28,7 +28,7 @@ const css = `
     position: relative;
     overflow: hidden;
     user-select: none;
-    box-shadow: var(--shadow-sm, 0 1px 3px rgba(0, 0, 0, 0.1));
+    box-shadow: var(--shadow-sm);
     outline: none;
   }
 
@@ -36,23 +36,23 @@ const css = `
     opacity: 0.5;
     transform: rotate(5deg);
     z-index: 1000;
-    box-shadow: var(--shadow-xl, 0 8px 32px rgba(0, 0, 0, 0.2));
+    box-shadow: var(--shadow-xl);
   }
 
   .card.drag-over {
-    border-color: var(--border-hover, #4285f4);
-    background: #e8f0fe;
-    box-shadow: var(--shadow-lg, 0 4px 16px rgba(0, 0, 0, 0.15));
+    border-color: var(--border-hover);
+    background: var(--primary-light);
+    box-shadow: var(--shadow-lg);
   }
 
   .card:hover {
-    border-color: var(--border-hover, #4285f4);
-    box-shadow: var(--shadow-lg, 0 4px 16px rgba(0, 0, 0, 0.15));
+    border-color: var(--border-hover);
+    box-shadow: var(--shadow-lg);
     transform: translateY(-2px);
   }
 
   .card:focus {
-    outline: 2px solid var(--primary-color, #4285f4);
+    outline: 2px solid var(--border-focus);
     outline-offset: 2px;
   }
 
@@ -82,7 +82,7 @@ const css = `
   .card-title {
     font-size: 0.875rem;
     font-weight: 500;
-    color: var(--text-primary, #202124);
+    color: var(--text-primary);
     text-align: center;
     margin: 0;
     line-height: 1.3;
@@ -108,7 +108,7 @@ const css = `
 
   .card-url {
     font-size: 0.75rem;
-    color: #9ba3aa;
+    color: var(--text-tertiary);
     text-align: center;
     margin: 0.25rem 0 0 0;
     opacity: 0;
@@ -116,7 +116,7 @@ const css = `
     inset: .125rem 1rem;
     margin: auto;
     top: auto;
-    transition: opacity 0.2s ease;
+    transition: opacity var(--transition-normal);
     max-width: 40ch;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -143,29 +143,31 @@ const css = `
   }
 
   .card-action-btn {
-    background: rgba(255, 255, 255, 0.9);
-    border: none;
+    background: var(--surface-primary);
+    border: 1px solid var(--border-primary);
     padding: 0.25rem;
     border-radius: 0.25rem;
     cursor: pointer;
-    transition: all 0.2s ease;
-    color: #dadce0;
+    transition: all var(--transition-normal);
+    color: var(--text-secondary);
     font-size: 0.75rem;
     backdrop-filter: blur(4px);
   }
 
   .edit-card-btn:hover {
-    background: #e8f0fe;
-    color: #1967d2;
+    background: var(--primary-light);
+    color: var(--primary);
+    border-color: var(--primary);
   }
 
   .delete-card-btn:hover {
-    background: #fce8e6;
-    color: #d93025;
+    background: var(--error);
+    color: var(--text-inverse);
+    border-color: var(--error);
   }
 
   .card-action-btn:focus {
-    outline: 2px solid #4285f4;
+    outline: 2px solid var(--border-focus);
     outline-offset: 1px;
   }
 
@@ -176,16 +178,16 @@ const css = `
     width: 3rem;
     height: 3rem;
     border-radius: 0.5rem;
-    background: #f8f9fa;
-    border: 1px solid #e0e0e0;
+    background: var(--surface-secondary);
+    border: 1px solid var(--border-primary);
   }
 
   .loading::after {
     content: '';
     width: 1rem;
     height: 1rem;
-    border: 2px solid #e0e0e0;
-    border-top: 2px solid #4285f4;
+    border: 2px solid var(--border-secondary);
+    border-top: 2px solid var(--primary);
     border-radius: 50%;
     animation: spin 1s linear infinite;
   }

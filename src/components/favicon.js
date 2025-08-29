@@ -13,10 +13,11 @@ const css = `
     width: 3rem;
     height: 3rem;
     border-radius: var(--card-border-radius, 0.5rem);
-    background: var(--surface, #f8f9fa);
-    border: 1px solid var(--border, #e0e0e0);
+    background: var(--surface-secondary);
+    border: 1px solid var(--border-primary);
     overflow: hidden;
     flex-shrink: 0;
+    transition: background-color var(--transition-normal), border-color var(--transition-normal);
   }
 
   .favicon-img {
@@ -26,12 +27,11 @@ const css = `
     object-position: center;
   }
 
-
   .loading {
     width: 1.5rem;
     height: 1.5rem;
-    border: 2px solid #e0e0e0;
-    border-top: 2px solid #4285f4;
+    border: 2px solid var(--border-secondary);
+    border-top: 2px solid var(--primary);
     border-radius: 50%;
     animation: spin 1s linear infinite;
   }

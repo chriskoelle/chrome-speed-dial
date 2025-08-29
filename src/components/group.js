@@ -9,16 +9,21 @@ const css = `
     outline: none;
   }
 
+  :host * {
+    box-sizing: border-box;
+  }
+
   .group {
     margin-bottom: 2rem;
     width: 100%;
     max-width: 100%;
     outline: none;
     user-select: none;
-    background: white;
+    background: var(--surface-elevated);
     border-radius: 0.5rem;
     padding: 1.5rem;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    box-shadow: var(--shadow-sm);
+    transition: background-color var(--transition-normal), box-shadow var(--transition-normal);
   }
 
   .group.dragging {
@@ -27,9 +32,9 @@ const css = `
   }
 
   .group.drag-over {
-    border: 2px dashed #4285f4;
+    border: 2px dashed var(--border-hover);
     border-radius: 0.5rem;
-    background: #e8f0fe;
+    background: var(--primary-light);
   }
 
   .group-header {
@@ -45,7 +50,7 @@ const css = `
   .group-title {
     font-size: 1.5rem;
     font-weight: 600;
-    color: #202124;
+    color: var(--text-primary);
     margin: 0;
     flex: 1;
     min-width: 0;
@@ -54,7 +59,7 @@ const css = `
   .group-title-input {
     font-size: 1.5rem;
     font-weight: 600;
-    color: #202124;
+    color: var(--text-primary);
     background: transparent;
     border: 1px solid transparent;
     border-radius: 0.25rem;
@@ -66,8 +71,8 @@ const css = `
 
   .group-title-input:focus {
     outline: none;
-    border-color: #4285f4;
-    background: white;
+    border-color: var(--border-focus);
+    background: var(--surface-secondary);
   }
 
     .group-actions {
@@ -82,30 +87,30 @@ const css = `
     padding: 0.5rem;
     border-radius: 0.25rem;
     cursor: pointer;
-    transition: all 0.2s ease;
-    color: #dadce0;
+    transition: all var(--transition-normal);
+    color: var(--text-secondary);
     font-size: 0.875rem;
   }
 
   .action-btn:hover {
-    background: #f1f3f4;
-    color: #202124;
+    background: var(--surface-secondary);
+    color: var(--text-primary);
   }
 
   .action-btn:focus {
-    outline: 2px solid #4285f4;
+    outline: 2px solid var(--border-focus);
     outline-offset: 2px;
   }
 
   .add-card-btn {
-    background: transparent;
-    color: #4285f4;
-    border: 1px solid #4285f4;
+    background: var(--surface-secondary);
+    color: var(--primary);
+    border: 1px solid var(--primary);
     padding: 0.5rem 1rem;
     border-radius: 0.5rem;
     font-size: 0.875rem;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: all var(--transition-normal);
     font-weight: 500;
     width: 100%;
     height: 8rem;
@@ -113,55 +118,55 @@ const css = `
     align-items: center;
     justify-content: center;
     border-style: dashed;
-    background: #f8f9fa;
   }
 
   .add-card-btn:hover {
-    background: #e8f0fe;
-    border-color: #1967d2;
-    color: #1967d2;
+    background: var(--primary-light);
+    border-color: var(--primary-hover);
+    color: var(--primary-hover);
   }
 
   .add-card-btn:focus {
-    outline: 2px solid #4285f4;
+    outline: 2px solid var(--border-focus);
     outline-offset: 2px;
   }
 
   .cards-grid {
     display: grid;
     gap: 1rem;
-    grid-template-columns: repeat(auto-fit, var(--card-width, 20rem));
+    grid-template-columns: repeat(auto-fit, minmax(var(--card-width, 20rem), 1fr));
     width: 100%;
     max-width: 100%;
     outline: none;
+    box-sizing: border-box;
   }
 
   .empty-cards {
     text-align: center;
     padding: 2rem;
-    color: #5f6368;
+    color: var(--text-secondary);
     font-size: 0.875rem;
-    background: #f8f9fa;
+    background: var(--surface-secondary);
     border-radius: 0.5rem;
-    border: 1px dashed #dadce0;
+    border: 1px dashed var(--border-primary);
   }
 
     .delete-group-btn {
-    color: #dadce0;
+    color: var(--text-secondary);
   }
 
   .delete-group-btn:hover {
-    background: #fce8e6;
-    color: #d93025;
+    background: var(--error);
+    color: var(--text-inverse);
   }
 
   .edit-title-btn {
-    color: #dadce0;
+    color: var(--text-secondary);
   }
 
   .edit-title-btn:hover {
-    background: #e8f0fe;
-    color: #1967d2;
+    background: var(--primary-light);
+    color: var(--primary);
   }
 `;
 
