@@ -138,8 +138,8 @@
 
 .cards-grid {
   --grid-layout-gap: 1rem;
-  --grid-column-count: 4;
-  --grid-item--min-width: min(18rem, 60vw);
+  --grid-column-count: 6;
+  --grid-item--min-width: min(16rem, 60vw);
 
   --gap-count: calc(var(--grid-column-count) - 1);
   --total-gap-width: calc(var(--gap-count) * var(--grid-layout-gap));
